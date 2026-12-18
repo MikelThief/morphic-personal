@@ -325,7 +325,7 @@ export async function fetchOpenAICompatibleModels(): Promise<Model[]> {
 
   // Static-list path: when OPENAI_COMPATIBLE_MODELS is set, skip the
   // network call and trust the comma-separated list. Useful when the
-  // provider has no /v1/models endpoint, or when that endpoint is
+  // provider has no model listing endpoint, or when that endpoint is
   // slow / unreachable.
   const staticList = process.env.OPENAI_COMPATIBLE_MODELS
   if (staticList) {
@@ -350,9 +350,9 @@ export async function fetchOpenAICompatibleModels(): Promise<Model[]> {
     if (!rawBaseURL) {
       return []
     }
-    const baseURL = rawBaseURL.replace(/\/+$/, '').replace(/\/v1$/, '')
+    const baseURL = rawBaseURL.replace(/\/+$/, '')
 
-    const json = await fetchJson(`${baseURL}/v1/models`, {
+    const json = await fetchJson(`${baseURL}/models`, {
       Authorization: `Bearer ${process.env.OPENAI_COMPATIBLE_API_KEY}`
     })
 

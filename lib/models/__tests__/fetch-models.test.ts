@@ -297,7 +297,7 @@ describe('fetch-models', () => {
       delete process.env.OPENAI_COMPATIBLE_MODELS
     })
 
-    it('fetches /v1/models and filters embeddings + audio', async () => {
+    it('fetches /models and filters embeddings + audio', async () => {
       mockIsProviderEnabled.mockImplementation(
         providerId => providerId === 'openai-compatible'
       )
@@ -322,7 +322,7 @@ describe('fetch-models', () => {
 
       const models = await fetchModels.fetchOpenAICompatibleModels()
       expect(fetchMock).toHaveBeenCalledWith(
-        'https://api.deepseek.com/v1/models',
+        'https://api.deepseek.com/models',
         expect.objectContaining({ method: 'GET' })
       )
       expect(models.map(m => m.id)).toEqual([
@@ -335,11 +335,12 @@ describe('fetch-models', () => {
       })
     })
 
-    it('strips trailing /v1 from base URL before appending /v1/models', async () => {
+    it('preserves the base path and removes trailing slashes before appending /models', async () => {
       mockIsProviderEnabled.mockImplementation(
         providerId => providerId === 'openai-compatible'
       )
-      process.env.OPENAI_COMPATIBLE_API_BASE_URL = 'https://api.example.com/v1/'
+      process.env.OPENAI_COMPATIBLE_API_BASE_URL =
+        'https://api.example.com/gateway/v1/'
       process.env.OPENAI_COMPATIBLE_API_KEY = 'test-key'
 
       const fetchMock = vi.fn().mockResolvedValue({
@@ -352,7 +353,7 @@ describe('fetch-models', () => {
 
       await fetchModels.fetchOpenAICompatibleModels()
       expect(fetchMock).toHaveBeenCalledWith(
-        'https://api.example.com/v1/models',
+        'https://api.example.com/gateway/v1/models',
         expect.objectContaining({ method: 'GET' })
       )
     })

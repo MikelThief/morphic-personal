@@ -70,7 +70,7 @@ export class TavilySearchProvider extends BaseSearchProvider {
   async search(
     query: string,
     maxResults: number = 10,
-    searchDepth: 'basic' | 'advanced' = 'basic',
+    _searchDepth: 'basic' | 'advanced' = 'advanced',
     includeDomains: string[] = [],
     excludeDomains: string[] = []
   ): Promise<SearchResults> {
@@ -118,7 +118,7 @@ export class TavilySearchProvider extends BaseSearchProvider {
         api_key: apiKey,
         query: filledQuery,
         max_results: Math.max(maxResults, 5),
-        search_depth: searchDepth,
+        search_depth: 'advanced',
         include_images: true,
         include_image_descriptions: includeImageDescriptions,
         include_answers: true,

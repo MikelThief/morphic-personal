@@ -66,4 +66,13 @@ describe('TavilySearchProvider result projection', () => {
       }
     ])
   })
+
+  it('always requests advanced search depth', async () => {
+    await searchWithPayload({ results: [], images: [] })
+
+    const [, request] = vi.mocked(fetch).mock.calls[0]
+    expect(JSON.parse(request?.body as string)).toMatchObject({
+      search_depth: 'advanced'
+    })
+  })
 })

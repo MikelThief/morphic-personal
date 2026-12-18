@@ -40,7 +40,7 @@ An AI-powered search engine with a generative UI.
 The quickest way to run Morphic locally:
 
 ```bash
-docker pull ghcr.io/miurla/morphic:latest
+docker pull ghcr.io/mikelthief/morphic-personal:latest
 ```
 
 Then set up with Docker Compose:
@@ -48,8 +48,8 @@ Then set up with Docker Compose:
 1. Clone the repository and configure environment:
 
 ```bash
-git clone https://github.com/miurla/morphic.git
-cd morphic
+git clone https://github.com/MikelThief/morphic-personal.git
+cd morphic-personal
 cp .env.local.example .env.local
 ```
 

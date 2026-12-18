@@ -108,7 +108,7 @@ OPENAI_COMPATIBLE_API_BASE_URL=https://api.deepseek.com
 OPENAI_COMPATIBLE_API_BASE_URL=https://api.deepseek.com/v1
 ```
 
-The model selector tries to load models from `/v1/models`. If your provider does not expose that endpoint, or you want to restrict the choices shown in the UI, set a comma-separated model list:
+Model discovery appends `/models` to `OPENAI_COMPATIBLE_API_BASE_URL` after removing trailing slashes. If your provider lists models at `/v1/models`, include `/v1` in the base URL. If your provider does not expose a model listing endpoint, or you want to restrict the choices shown in the UI, set a comma-separated model list:
 
 ```bash
 OPENAI_COMPATIBLE_MODELS=deepseek-chat,deepseek-reasoner

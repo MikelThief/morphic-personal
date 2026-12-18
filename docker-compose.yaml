@@ -3,7 +3,7 @@
 name: morphic-stack
 services:
   morphic:
-    image: ghcr.io/${GITHUB_REPOSITORY:-your-username/morphic}:latest
+    image: ghcr.io/mikelthief/morphic-personal:latest
     command: npx next start -H 0.0.0.0
     build:
       context: .
@@ -39,13 +39,11 @@ services:
       # MORPHIC_UPDATE_CHECK_DISABLED: 'false' # Set to 'true' to skip upstream requests entirely
       # MORPHIC_ADMIN_EMAILS: 'ops@example.com' # Extra admin emails for the update link (providers without roles)
     ports:
-      - '3000:3000' # Maps port 3000 on the host to port 3000 in the container.
+      - '4000:3000' # Maps port 4000 on the host to port 3000 in the container.
     depends_on:
       postgres:
         condition: service_healthy
       redis:
-        condition: service_started
-      searxng:
         condition: service_started
 
   postgres:
@@ -72,15 +70,15 @@ services:
       - redis_data:/data
     command: redis-server --appendonly yes
 
-  searxng:
-    image: searxng/searxng
-    ports:
-      - '${SEARXNG_PORT:-8080}:8080'
-    env_file: .env.local # can remove if you want to use env variables or in settings.yml
-    volumes:
-      - ./searxng-limiter.toml:/etc/searxng/limiter.toml
-      - ./searxng-settings.yml:/etc/searxng/settings.yml
-      - searxng_data:/data
+  # searxng:
+  #   image: searxng/searxng
+  #   ports:
+  #     - '${SEARXNG_PORT:-8080}:8080'
+  #   env_file: .env.local # can remove if you want to use env variables or in settings.yml
+  #   volumes:
+  #     - ./searxng-limiter.toml:/etc/searxng/limiter.toml
+  #     - ./searxng-settings.yml:/etc/searxng/settings.yml
+  #     - searxng_data:/data
 
 volumes:
   postgres_data:

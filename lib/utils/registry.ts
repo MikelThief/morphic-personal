@@ -6,12 +6,22 @@ import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import { createProviderRegistry, LanguageModel } from 'ai'
 import { createOllama } from 'ai-sdk-ollama'
 
-// Strip a trailing /v1 from the configured base URL, then re-append it,
-// so both shapes work for OpenAI-compatible hosts:
-//   OPENAI_COMPATIBLE_API_BASE_URL=https://api.deepseek.com
-//   OPENAI_COMPATIBLE_API_BASE_URL=https://api.deepseek.com/v1
-function normalizeOpenAICompatibleBaseURL(raw: string): string {
-  return raw.replace(/\/+$/, '').replace(/\/v1$/, '') + '/v1'
+export function normalizeOpenAICompatibleBaseURL(raw: string): string {
+  const baseURL = raw.trim().replace(/\/+$/, '')
+  if (!baseURL) {
+    return '/v1'
+  }
+
+  const withoutChatEndpoint = baseURL.replace(/\/chat\/completions$/, '')
+  if (withoutChatEndpoint !== baseURL) {
+    return withoutChatEndpoint
+  }
+
+  if (/\/v\d+(?:\.\d+)?$/i.test(baseURL)) {
+    return baseURL
+  }
+
+  return `${baseURL}/v1`
 }
 
 // Build providers object conditionally

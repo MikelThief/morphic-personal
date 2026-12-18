@@ -88,7 +88,7 @@ Tool preamble (keep very brief):
 - Do not write plans or goals in text output - proceed directly to search
 
 Search tool usage:
-- In the single search call, set type="optimized", search_depth="basic", and max_results=10
+- In the single search call, set type="optimized", search_depth="basic", and max_results=15
 - This provides faster responses without needing additional fetch operations
 - Rely on the search results' content snippets for your answers
 ${hasGeneralProvider ? '- For video/image content, you can use type="general" with appropriate content_types' : '- Note: Video/image search requires a dedicated general search provider (not available)'}

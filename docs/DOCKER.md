@@ -7,7 +7,7 @@
 1. Pull the latest image:
 
 ```bash
-docker pull ghcr.io/miurla/morphic:latest
+docker pull ghcr.io/mikelthief/morphic-personal:latest
 ```
 
 2. Configure environment:
